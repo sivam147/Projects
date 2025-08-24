@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Navigation Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 200vh; /* To enable scrolling */
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+        }
+
+        /* Navigation Menu Styles */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: rgba(26, 42, 108, 0.9);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            z-index: 1000;
+        }
+
+        /* Logo Styles */
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: #fdbb2d;
+            margin-right: 5px;
+        }
+
+        /* Menu Items Styles */
+        .menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .menu li {
+            margin: 0 15px;
+        }
+
+        .menu li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .menu li a:hover {
+            color: #fdbb2d;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .menu li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #fdbb2d;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .menu li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu (for mobile) */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: #fff;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* Scrolled State */
+        nav.scrolled {
+            padding: 10px 50px;
+            background-color: rgba(178, 31, 31, 0.95);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        nav.scrolled .logo {
+            font-size: 1.5rem;
+        }
+
+        nav.scrolled .menu li a {
+            font-size: 1rem;
+        }
+
+        /* Active Menu Item */
+        .menu li a.active {
+            color: #fdbb2d;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .menu li a.active::after {
+            width: 100%;
+        }
+
+        /* Page Sections */
+        section {
+            height: 100vh;
+            padding: 100px 50px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        #home {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        #about {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        #services {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        #contact {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            nav {
+                padding: 15px 30px;
+            }
+            
+            .menu {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(178, 31, 31, 0.98);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                clip-path: circle(0px at top right);
+                transition: all 0.4s ease-out;
+            }
+
+            .menu.open {
+                clip-path: circle(1000px at top right);
+            }
+
+            .menu li {
+                margin: 15px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger.toggle div:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+
+            .hamburger.toggle div:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.toggle div:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Menu -->
+    <nav id="navbar">
+        <a href="#" class="logo"><span>✦</span>NAVIGATION</a>
+        <ul class="menu">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </nav>
+
+    <!-- Page Sections -->
+    <section id="home">
+        <h1>Welcome to Our Website</h1>
+        <p>Scroll down to see the navigation menu change style. Try hovering over menu items for interactive effects.</p>
+    </section>
+
+    <section id="about">
+        <h1>About Us</h1>
+        <p>We are a creative team dedicated to building amazing web experiences. Our navigation menu stays fixed at the top as you scroll through different sections.</p>
+    </section>
+
+    <section id="services">
+        <h1>Our Services</h1>
+        <p>We offer web design, development, and interactive solutions. Notice how the menu changes color when you scroll down the page.</p>
+    </section>
+
+    <section id="contact">
+        <h1>Contact Us</h1>
+        <p>Get in touch with us for your next project. The menu will highlight the current section you're viewing as you scroll.</p>
+    </section>
+
+    <script>
+        // Select elements
+        const navbar = document.getElementById('navbar');
+        const menuItems = document.querySelectorAll('.menu a');
+        const hamburger = document.querySelector('.hamburger');
+        const menu = document.querySelector('.menu');
+
+        // Change navbar style on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Update active menu item based on scroll position
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').substring(1) === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scrolling for menu items
+        menuItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = item.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if (menu.classList.contains('open')) {
+                    menu.classList.remove('open');
+                    hamburger.classList.remove('toggle');
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        hamburger.addEventListener('click', () => {
+            menu.classList.toggle('open');
+            hamburger.classList.toggle('toggle');
+        });
+
+        // Highlight menu items on hover
+        menuItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                menuItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.style.opacity = '0.6';
+                    }
+                });
+            });
+
+            item.addEventListener('mouseleave', () => {
+                menuItems.forEach(otherItem => {
+                    otherItem.style.opacity = '1';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
